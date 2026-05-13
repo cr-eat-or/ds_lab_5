@@ -1,0 +1,7 @@
+# Нормализация переводов строк для кроссплатформенного репозитория
+* text=auto
+
+*.c   text diff=cpp
+*.h   text diff=cpp
+*.md  text diff=markdown
+Makefile text

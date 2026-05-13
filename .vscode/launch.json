@@ -1,0 +1,85 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "text_censor (AVL, sample)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/text_censor.exe",
+            "args": [
+                "avl",
+                "data/block_list.txt",
+                "data/sample_text.txt",
+                "${workspaceFolder}/build/out_debug.txt"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make (debug)",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Красивый вывод для gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "text_censor (RB, sample + verbose)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/text_censor.exe",
+            "args": [
+                "rb",
+                "data/block_list.txt",
+                "data/sample_text.txt",
+                "${workspaceFolder}/build/out_debug.txt",
+                "verbose"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make (debug)",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "setupCommands": [
+                {
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "unit_tests",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/unit_tests.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make (debug)",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "setupCommands": [
+                {
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "bs_tree_test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bs_tree_test.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make (debug)",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "setupCommands": [
+                {
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
