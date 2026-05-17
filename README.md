@@ -15,7 +15,7 @@
 | `build/`          | Собранные бинарники (после `make`).                                                           |
 | `report/results/` | CSV и сводка бенчмарков после `bs_tree_test`; в репозитории держится `.gitkeep`, сами `*.csv`/`*.md` в `.gitignore` (не коммитятся). |
 | `report/`         | `notes.md` - краткий вывод по замерам и интерпретация (по данным из `report/results/`).       |
-| `.vscode/`        | `launch.json` и `tasks.json` для отладки в VS Code / Cursor (GDB, задача `make (debug)`).     |
+| `.vscode/`        | `launch.json` и `tasks.json` для отладки в VS Code (GDB, задача `make (debug)`).     |
 
 
 ## Сборка
@@ -75,7 +75,7 @@ make DEBUG=1 all
 
 Краткий разбор результатов бенчмарков и юнит-тестов см. в **`report/notes.md`**. Цифры в заметке соответствуют последнему локальному прогону `bs_tree_test` (файлы в `report/results/` после запуска).
 
-## Отладка (VS Code / Cursor)
+## Отладка VS Code
 
 1. Расширение **C/C++** (Microsoft) и **GDB** в `PATH` (тот же toolchain, что и `gcc`).
 2. **Run and Debug** - выбрать конфигурацию (например, `text_censor (AVL, sample)`) и **F5**.
@@ -84,22 +84,6 @@ make DEBUG=1 all
 Файлы: `.vscode/launch.json`, `.vscode/tasks.json`, `.vscode/extensions.json` (рекомендация расширения). Если GDB не находится, укажите полный путь в `miDebuggerPath` в `launch.json`.
 
 После отладки: `make clean && make` (сборка без `-g`/`-O0`).
-
-## Git / GitHub
-
-В корне есть **`.gitignore`**: каталог `build/`, `*.exe`, сгенерированные файлы в `report/results/`, локальные `out_debug.txt` и пр. **`.gitattributes`** задает `text=auto` и тип файлов для диффов.
-
-Первый push (пример):
-
-```sh
-git init
-git add .
-git status   # убедитесь, что build/ и report/results/*.csv не попали
-git commit -m "Initial commit: AVL/RB trees, text_censor, benchmarks"
-git branch -M main
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
 
 ## Makefile
 

@@ -1,11 +1,6 @@
 # Сборка
 build/
 *.exe
-*.o
-*.obj
-*.ilk
-*.pdb
-*.dSYM/
 
 # Локальные артефакты бенчмарка (пересоздаются bs_tree_test)
 report/results/*
@@ -14,10 +9,3 @@ report/results/*
 # Выход отладки / локальные прогоны
 out.txt
 out_debug.txt
-*.tmp
-
-# ОС и IDE
-.DS_Store
-Thumbs.db
-*.swp
-*~
