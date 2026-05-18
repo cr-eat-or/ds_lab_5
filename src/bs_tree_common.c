@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Сравнение и нормализация строк (латиница, tolower) */
+/* Сравнение строк (латиница, tolower) */
 int bs_tree_word_cmp_ci(const char *left, const char *right) {
     if (left == NULL || right == NULL) {
         /* Для NULL-указателей используем стабильный порядок сравнения. */
@@ -33,18 +33,6 @@ int bs_tree_word_cmp_ci(const char *left, const char *right) {
     }
 }
 
-/* Приведение строки к нижнему регистру на месте */
-void bs_tree_str_tolower_ascii(char *ascii_text) {
-    if (ascii_text == NULL) {
-        return;
-    }
-
-    while (*ascii_text != '\0') {
-        *ascii_text = (char)tolower((unsigned char)*ascii_text);
-        ++ascii_text;
-    }
-}
-
 /* Ограничения словаря: непустая строка, только A-Z/a-z, длина ≤ BS_TREE_DICT_WORD_MAX_LEN. */
 bool bs_tree_dict_word_is_valid(const char *word) {
     size_t len = 0;
@@ -66,31 +54,6 @@ bool bs_tree_dict_word_is_valid(const char *word) {
     }
 
     return len > 0;
-}
-
-/* Дублирование строки в malloc-буфер; вызывающий обязан free(*out) при успехе. */
-bs_tree_status_t bs_tree_strdup(const char *src, char **out) {
-    size_t src_len;
-    char *copy;
-
-    if (out == NULL) {
-        return BS_TREE_ERR_ARGS;
-    }
-    *out = NULL;
-
-    if (src == NULL) {
-        return BS_TREE_ERR_ARGS;
-    }
-
-    src_len = strlen(src);
-    copy = malloc(src_len + 1);
-    if (copy == NULL) {
-        return BS_TREE_ERR_ALLOC;
-    }
-
-    memcpy(copy, src, src_len + 1);
-    *out = copy;
-    return BS_TREE_OK;
 }
 
 /* Убираем завершающие \n / \r после fgets - удобно для построчного словаря. */

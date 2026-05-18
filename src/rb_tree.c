@@ -1,7 +1,7 @@
 /*
  * Красно-чёрное BST: узел хранит parent, цвет, ключ в хвосте структуры. Вставка - спуск + fixup;
- * удаление - классический transplant + fixup для восстановления чёрной высоты. После realloc
- * при смене ключа у узла с двумя детьми родитель перепривязывается по старому указателю.
+ * удаление с двумя детьми - замена ключа на месте у преемника с возможным realloc буфера ключа + fixup для восстановления чёрной высоты. 
+ * После realloc при смене ключа у узла с двумя детьми родитель перепривязывается по старому указателю.
  */
 #include "rb_tree.h"
 
@@ -27,7 +27,7 @@ struct rb_tree {
     size_t size;
 };
 
-/* --- Базовые предикаты и создание узла --- */
+/* --- Базовые  проверки и создание узла --- */
 
 static bool rb_is_red(const rb_node_t *node) {
     return node != NULL && node->red;
@@ -140,7 +140,6 @@ static void rb_right_rotate(rb_tree_t *tree, rb_node_t *subroot) {
 }
 
 /* Двухцветные конфликты вверх по предкам: перекраска, малые/большие ротации у дедушки. */
-
 static void rb_insert_fixup(rb_tree_t *tree, rb_node_t *node) {
     rb_node_t *insert_cursor = node;
 
@@ -196,8 +195,7 @@ static void rb_insert_fixup(rb_tree_t *tree, rb_node_t *node) {
     tree->root->red = false;
 }
 
-/* Подмена поддерева в точке old_node без пересчёта ключей (как в CLRS). */
-
+/* Подмена поддерева в точке old_node без пересчёта ключей. */
 static void rb_transplant(rb_tree_t *tree, rb_node_t *old_node, rb_node_t *new_node) {
     if (old_node->parent == NULL) {
         tree->root = new_node;
@@ -213,7 +211,7 @@ static void rb_transplant(rb_tree_t *tree, rb_node_t *old_node, rb_node_t *new_n
 
 /*
  * После удаления чёрного узла: «лишняя чёрнота» у fix_cursor; симметричные случаи для левого
- * и правого ребёнка родителя. Учтён sibling == NULL (нет фиктивных NIL-листьев).
+ * и правого ребёнка родителя.
  */
 static void rb_delete_fixup(rb_tree_t *tree, rb_node_t *node, rb_node_t *parent) {
     rb_node_t *fix_cursor = node;
@@ -238,7 +236,7 @@ static void rb_delete_fixup(rb_tree_t *tree, rb_node_t *node, rb_node_t *parent)
                 sibling = fix_parent->right;
             }
             /*
-             * Без фиктивных листьев NIL «брат» может быть NULL (второго ребёнка нет).
+             * Без фиктивных листьев NIL «брат» может быть NULL.
              * Это тот же случай, что и «брат чёрный, оба ребёнка чёрные»: переносим
              * дефицит чёрной высоты на родителя.
              */

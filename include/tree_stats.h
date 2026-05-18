@@ -56,10 +56,6 @@ typedef enum {
 } bs_tree_service_op_kind_t;
 
 void bs_tree_stats_init(bs_tree_stats_t *stats, bool enabled);
-void bs_tree_stats_reset(bs_tree_stats_t *stats);
-
-void bs_tree_stats_set_enabled(bs_tree_stats_t *stats, bool enabled);
-bool bs_tree_stats_is_enabled(const bs_tree_stats_t *stats);
 
 void bs_tree_stats_inc_user(bs_tree_stats_t *stats, bs_tree_user_op_kind_t op_kind);
 void bs_tree_stats_inc_service(bs_tree_stats_t *stats, bs_tree_service_op_kind_t op_kind);

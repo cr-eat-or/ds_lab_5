@@ -17,30 +17,6 @@ void bs_tree_stats_init(bs_tree_stats_t *stats, bool enabled) {
     stats->enabled = enabled;
 }
 
-/* Сброс статистики */
-void bs_tree_stats_reset(bs_tree_stats_t *stats) {
-    if (stats == NULL) {
-        return;
-    }
-    bool enabled = stats->enabled;
-    memset(stats, 0, sizeof(*stats));
-    stats->enabled = enabled;
-}
-
-/* Установка включения/выключения статистики */
-void bs_tree_stats_set_enabled(bs_tree_stats_t *stats, bool enabled) {
-    if (stats == NULL) {
-        return;
-    }
-    /* Включаем/выключаем сбор, не меняя накопленные значения. */
-    stats->enabled = enabled;
-}
-
-/* Проверка включения/выключения статистики */
-bool bs_tree_stats_is_enabled(const bs_tree_stats_t *stats) {
-    return stats != NULL && stats->enabled;
-}
-
 /* Инкремент счетчика пользовательской операции */
 void bs_tree_stats_inc_user(bs_tree_stats_t *stats, bs_tree_user_op_kind_t op_kind) {
     if (!bs_tree_stats_can_count(stats)) {
